@@ -7,7 +7,7 @@ React e TypeScript compõem a interface. O Vite gera os arquivos estáticos publ
 ## Preparar o Supabase
 
 1. Crie um projeto no plano Free. Em **Authentication → Sign In / Providers**, habilite as entradas anônimas. Mantenha o provedor de e-mail habilitado para a conta da moderação. [Autenticação anônima](https://supabase.com/docs/guides/auth/auth-anonymous)
-2. Em **SQL Editor**, abra uma nova consulta, execute `supabase/migrations/001_tribunal.sql` e depois `supabase/migrations/002_apelido.sql` em um projeto vazio. Se já aplicou a primeira migração, execute apenas a segunda para habilitar os apelidos no chat. A migração prepara os dados, as funções, as políticas e a publicação Realtime. Preserve o esquema `private` fora dos esquemas expostos pela Data API. [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes)
+2. Em **SQL Editor**, abra uma nova consulta, execute os arquivos de `supabase/migrations/` em ordem numérica. Em projetos existentes, aplique somente as migrações pendentes. A migração prepara os dados, as funções, as políticas e a publicação Realtime. Preserve o esquema `private` fora dos esquemas expostos pela Data API. [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes)
 3. Abra **Connect** e copie a URL do projeto e a chave pública *publishable*. O código entregue aos visitantes pode ler todas as variáveis `VITE_*`. Guarde a senha do banco e as chaves `secret` e `service_role` exclusivamente em ambiente administrativo. [Chaves de API do Supabase](https://supabase.com/docs/guides/getting-started/api-keys)
 4. Em **Authentication → URL Configuration**, defina **Site URL** como `https://USUARIO.github.io/excluioumantem/`, substituindo `USUARIO` pelo dono do repositório.
 
