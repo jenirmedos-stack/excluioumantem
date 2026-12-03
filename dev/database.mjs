@@ -20,6 +20,7 @@ export async function database(directory) {
   if (!column.rows.length) await db.exec(await readFile(new URL('../supabase/migrations/002_apelido.sql', import.meta.url),'utf8'))
   await db.exec(await readFile(new URL('../supabase/migrations/003_mencao_chat.sql', import.meta.url),'utf8'))
   await db.exec(await readFile(new URL('../supabase/migrations/004_avatar_assistente.sql', import.meta.url),'utf8'))
+  await db.exec(await readFile(new URL('../supabase/migrations/005_remove_assistente.sql', import.meta.url),'utf8'))
   return db
 }
 export async function invoke(db, id, action='read', payload={}) {

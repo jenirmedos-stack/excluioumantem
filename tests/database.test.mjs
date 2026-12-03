@@ -21,12 +21,11 @@ test('permissões de tabelas, RPC e ações administrativas',async()=>{
 })
 test('chat, filtros, denúncias, bloqueio, exclusão e silêncio',async()=>{
  await assert.rejects(invoke(db,user,'send',{text:'Olá'}),/Escolha um apelido/)
- for(const text of [' ','123456789','a@b.com','porra'])await assert.rejects(invoke(db,user,'nickname',{text}),/Escolha um apelido/)
+ for(const text of [' ','123456789','a@b.com','@chat oi','porra'])await assert.rejects(invoke(db,user,'nickname',{text}),/Escolha um apelido/)
  assert.equal((await invoke(db,user,'nickname',{text:'  Lince Azul  '})).nick,'Lince Azul')
  assert.equal((await invoke(db,user)).hasNickname,true)
- for(const body of ['https://example.com','(11) 91234-5678','a@b.com','a@chat','@chat.example.com','@chat oi a@b.com','porra'])await assert.rejects(invoke(db,user,'send',{text:body}),/Revise/)
- let room=await invoke(db,user,'send',{text:'@chat oi'});const id=room.messages.at(-1).id
- assert.equal(room.messages.at(-1).body,'@chat oi')
+ for(const body of ['https://example.com','(11) 91234-5678','a@b.com','@chat oi','porra'])await assert.rejects(invoke(db,user,'send',{text:body}),/Revise/)
+ let room=await invoke(db,user,'send',{text:'Com o relator! 😼'});const id=room.messages.at(-1).id
  await assert.rejects(invoke(db,user,'send',{text:' de novo'}),/Aguarde/)
  room=await invoke(db,other,'report',{id});assert.deepEqual(room.reports,[])
  assert.equal((await invoke(db,admin)).reports[0].id,id)

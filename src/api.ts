@@ -3,7 +3,7 @@ const env=import.meta.env
 export const db=env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY ? createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY) : null
 export const local=env.DEV && !db
 export const captchaKey=env.VITE_TURNSTILE_SITE_KEY as string|undefined
-export interface Msg {assistant?:boolean;id:number;body:string;nick:string;serial:number;stamp:string;mine:boolean}
+export interface Msg {id:number;body:string;nick:string;serial:number;stamp:string;mine:boolean}
 export interface Room {question:string;revision:number;opened:boolean;chat:boolean;slow:number;notice:string;hasNickname:boolean;nick:string;serial:number;admin:boolean;exclui:number;deixa:number;choice:'exclui'|'deixa'|null;online:number;messages:Msg[];reports:(Msg&{reports:number})[];muted:{serial:number;nick:string}[]}
 export async function identify(token?:string) {
  if(!db){if(!local)throw Error('Aguardando configuração do Supabase.');return}
