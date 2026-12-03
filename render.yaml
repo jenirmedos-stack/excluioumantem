@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: excluioumantem
+    runtime: static
+    buildCommand: test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" && npm ci --include=dev && npm run build -- --base=/
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
